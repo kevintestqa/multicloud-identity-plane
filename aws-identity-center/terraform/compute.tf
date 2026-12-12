@@ -1,4 +1,4 @@
-# PAWBANK-APP01 machine identity + domain join.
+# PAWBANK-CORE01 machine identity + domain join.
 
 data "aws_iam_policy_document" "ec2_assume" {
   statement {
@@ -10,37 +10,37 @@ data "aws_iam_policy_document" "ec2_assume" {
   }
 }
 
-resource "aws_iam_role" "app" {
+resource "aws_iam_role" "core" {
   name               = "PawserenityCoreBankingEC2Role"
-  description        = "PAWBANK-APP01 AWS identity: SSM management and Directory Service seamless join"
+  description        = "PAWBANK-CORE01 AWS identity: SSM management and Directory Service seamless join"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
 
-resource "aws_iam_role_policy_attachment" "app" {
+resource "aws_iam_role_policy_attachment" "core" {
   for_each = toset([
     "AmazonSSMManagedInstanceCore",
     "AmazonSSMDirectoryServiceAccess",
   ])
 
-  role       = aws_iam_role.app.name
+  role       = aws_iam_role.core.name
   policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/${each.key}"
 }
 
-resource "aws_iam_instance_profile" "app" {
-  name = aws_iam_role.app.name
-  role = aws_iam_role.app.name
+resource "aws_iam_instance_profile" "core" {
+  name = aws_iam_role.core.name
+  role = aws_iam_role.core.name
 }
 
 data "aws_ssm_parameter" "windows_2025" {
   name = "/aws/service/ami-windows-latest/Windows_Server-2025-English-Full-Base"
 }
 
-resource "aws_instance" "app" {
+resource "aws_instance" "core" {
   ami                    = data.aws_ssm_parameter.windows_2025.value
-  instance_type          = var.app_instance_type
+  instance_type          = var.core_instance_type
   subnet_id              = aws_subnet.private["a"].id
-  vpc_security_group_ids = [aws_security_group.app.id]
-  iam_instance_profile   = aws_iam_instance_profile.app.name
+  vpc_security_group_ids = [aws_security_group.core.id]
+  iam_instance_profile   = aws_iam_instance_profile.core.name
 
   metadata_options {
     http_tokens = "required"
@@ -52,7 +52,7 @@ resource "aws_instance" "app" {
     tags        = local.pawserenity_tags
   }
 
-  tags = { Name = var.app_instance_name }
+  tags = { Name = var.core_instance_name }
 
   # Endpoints must exist before the SSM agent starts, or it won't register.
   depends_on = [aws_vpc_endpoint.interface]
@@ -69,7 +69,7 @@ resource "aws_ssm_association" "domain_join" {
 
   targets {
     key    = "InstanceIds"
-    values = [aws_instance.app.id]
+    values = [aws_instance.core.id]
   }
 
   parameters = {

@@ -55,12 +55,12 @@ variable "directory_admin_password" {
   sensitive   = true
 }
 
-variable "app_instance_name" {
+variable "core_instance_name" {
   type    = string
-  default = "PAWBANK-APP01"
+  default = "PAWBANK-CORE01"
 }
 
-variable "app_instance_type" {
+variable "core_instance_type" {
   type    = string
   default = "t3.medium"
 }

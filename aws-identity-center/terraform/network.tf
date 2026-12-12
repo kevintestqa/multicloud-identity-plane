@@ -54,10 +54,10 @@ resource "aws_security_group" "endpoints" {
   tags = { Name = "pawserenity-endpoints-sg" }
 }
 
-# PAWBANK-APP01: no inbound at all. Access is SSM / Fleet Manager only.
-resource "aws_security_group" "app" {
-  name        = "pawserenity-app-sg"
-  description = "PAWBANK-APP01 - no inbound; managed via Systems Manager"
+# PAWBANK-CORE01: no inbound at all. Access is SSM / Fleet Manager only.
+resource "aws_security_group" "core" {
+  name        = "pawserenity-core-sg"
+  description = "PAWBANK-CORE01 - no inbound; managed via Systems Manager"
   vpc_id      = aws_vpc.pawserenity.id
 
   egress {
@@ -67,7 +67,7 @@ resource "aws_security_group" "app" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
-  tags = { Name = "pawserenity-app-sg" }
+  tags = { Name = "pawserenity-core-sg" }
 }
 
 # ssm/ssmmessages/ec2messages = Session Manager + Fleet Manager RDP.

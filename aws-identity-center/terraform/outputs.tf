@@ -14,8 +14,8 @@ output "directory_dns_ips" {
   value = aws_directory_service_directory.pawserenity.dns_ip_addresses
 }
 
-output "app_instance_id" {
-  value = aws_instance.app.id
+output "core_instance_id" {
+  value = aws_instance.core.id
 }
 
 output "control_instance_id" {

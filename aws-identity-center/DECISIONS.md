@@ -21,7 +21,7 @@ AWS account
    │  role AWSReservedSSO_PawserenityBank-Operator_…   (auto-provisioned, 1h session)
    ▼
 EC2 instances where  Project=PawserenityBank  AND  Environment=Production   (Step 8 tags)
-   ✅ PAWBANK-APP01        ❌ NOT-PAWSERENITY-TEST01 (Project=OtherProject)
+   ✅ PAWBANK-CORE01        ❌ NOT-PAWSERENITY-TEST01 (Project=OtherProject)
 ```
 
 **Authentication** happens in Entra. **Identity lifecycle** (create, disable, group membership) flows one way, Entra → AWS, via SCIM. **Authorization** is decided in AWS by the permission set + resource tags.
@@ -53,7 +53,7 @@ EC2 instances where  Project=PawserenityBank  AND  Environment=Production   (Ste
 | AWS_Pawserenity_* (3 groups) | Identity Center groups | SCIM-managed mirrors of the Entra groups | Edit in Entra only |
 | **PawserenityBank-Operator** | Permission set | Start/Stop/Reboot tagged Pawserenity EC2; Describe-only elsewhere | Inline policy, PT1H, no managed policies |
 | `AWSReservedSSO_PawserenityBank-Operator_…` | IAM role (IdC-managed) | What test.operator actually assumes | **Never edit directly** — change the permission set and re-provision |
-| `PawserenityCoreBankingEC2Role` | IAM role + instance profile | PAWBANK-APP01's machine identity | `AmazonSSMManagedInstanceCore` + `AmazonSSMDirectoryServiceAccess` |
+| `PawserenityCoreBankingEC2Role` | IAM role + instance profile | PAWBANK-CORE01's machine identity | `AmazonSSMManagedInstanceCore` + `AmazonSSMDirectoryServiceAccess` |
 | `corp.pawserenitybank.com` \Admin | Managed AD account | Domain admin for the legacy bank domain | Password held by the user only, never stored |
 | Service-linked roles (SSO, Directory Service, SSM) | AWS-managed | Let AWS services act in the account | Created automatically |
 
@@ -65,13 +65,13 @@ Format: **decision** — why — trade-off / follow-up.
 
 **D1. Dedicated Pawserenity VPC in us-east-1 (`10.30.0.0/16`)** — No Pawserenity VPC existed; the only candidate (`liberdade-vpc01`) is in sa-east-1 and belongs to another project. A dedicated VPC makes the tag boundary honest (D11). — Slight duplication of networking.
 
-**D2. Private subnets only — no IGW, no NAT** — A legacy bank app server should have no internet path. — Requires VPC endpoints for management (D3).
+**D2. Private subnets only — no IGW, no NAT** — A core banking server should have no internet path. — Requires VPC endpoints for management (D3).
 
 **D3. SSM via interface endpoints (`ssm`, `ssmmessages`, `ec2messages`) + `ds` endpoint** — Enables Session Manager / Fleet Manager RDP without public IPs, bastions or NAT. Cheaper and smaller attack surface than a NAT gateway. — Endpoints cost ~$0.01/hr each per AZ; only deployed in subnet A.
 
 **D4. Avoid `us-east-1e` (use1-az3)** — Limited service/instance availability in that AZ. Subnets in use1-az2 and use1-az4.
 
-**D5. AWS Managed Microsoft AD (Standard) for `corp.pawserenitybank.com`** — Simulates the bank's legacy on-prem domain; PAWBANK-APP01 is domain-joined. It is **not** the Identity Center identity source — workforce identity comes from Entra (D6). Keeps "legacy server auth" and "cloud console access" as separate concerns.
+**D5. AWS Managed Microsoft AD (Standard) for `corp.pawserenitybank.com`** — Simulates the bank's legacy on-prem domain; PAWBANK-CORE01 is domain-joined. It is **not** the Identity Center identity source — workforce identity comes from Entra (D6). Keeps "legacy server auth" and "cloud console access" as separate concerns.
 
 **D6. IAM Identity Center organization instance, single region, AWS-owned key** — Organization instance is required for multi-account permission-set assignment; single region and AWS-owned KMS key keep the build simple. — Customer-managed KMS key is the hardening option.
 

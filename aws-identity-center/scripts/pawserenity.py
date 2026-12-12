@@ -87,7 +87,7 @@ def q(value: str) -> str:
 class Env:
     region: str
     directory: str
-    app_name: str
+    core_name: str
     control_name: str
     permission_set: str
     entra_app_prefix: str
@@ -228,10 +228,10 @@ class Verifier:
         self.add(1, "two DNS IPs", len(d.get("DnsIpAddrs", [])) == 2, ", ".join(d.get("DnsIpAddrs", [])))
         self.env.cache["directory"] = d
 
-    # -- Step 02: PAWBANK-APP01
+    # -- Step 02: PAWBANK-CORE01
     def step02(self):
-        i = self.env.instance(self.env.app_name)
-        self.add(2, "PAWBANK-APP01 running", i["State"]["Name"] == "running", i["InstanceId"])
+        i = self.env.instance(self.env.core_name)
+        self.add(2, "PAWBANK-CORE01 running", i["State"]["Name"] == "running", i["InstanceId"])
         self.add(2, "no public IP", "PublicIpAddress" not in i)
         self.add(2, "IMDSv2 required", i["MetadataOptions"]["HttpTokens"] == "required")
         prof = i.get("IamInstanceProfile", {}).get("Arn", "")
@@ -336,9 +336,9 @@ class Verifier:
     # -- Step 08: tags
     def step08(self):
         want = {"Project": "PawserenityBank", "Environment": "Production", "Application": "PawserenityCoreBanking"}
-        i = self.env.instance(self.env.app_name)
+        i = self.env.instance(self.env.core_name)
         tags = {t["Key"]: t["Value"] for t in i.get("Tags", [])}
-        self.add(8, "PAWBANK-APP01 tags", all(tags.get(k) == v for k, v in want.items()))
+        self.add(8, "PAWBANK-CORE01 tags", all(tags.get(k) == v for k, v in want.items()))
         vols = [b["Ebs"]["VolumeId"] for b in i["BlockDeviceMappings"] if "Ebs" in b]
         vt = aws("ec2", "describe-volumes", "--volume-ids", *vols, region=self.env.region)["Volumes"]
         self.add(8, "EBS volume tags", all(
@@ -397,10 +397,10 @@ class Verifier:
         self.add(10, "federated Operator session", bool(arn) and "AWSReservedSSO_" in arn,
                  arn or "no session — run aws sso login")
         if arn:
-            iid = self.env.instance(self.env.app_name)["InstanceId"]
+            iid = self.env.instance(self.env.core_name)["InstanceId"]
             r = aws_dry_run("ec2", "stop-instances", "--instance-ids", iid,
                             region=self.env.region, profile=self.env.operator_profile)
-            self.add(10, "stop PAWBANK-APP01 (dry-run) allowed", r == "DryRunOperation", r)
+            self.add(10, "stop PAWBANK-CORE01 (dry-run) allowed", r == "DryRunOperation", r)
 
     def step11(self):
         if self.expect_revoked or not self.env.operator_profile or not self._operator_identity():
@@ -408,12 +408,12 @@ class Verifier:
             return
         p = self.env.operator_profile
         cid = self.env.instance(self.env.control_name)["InstanceId"]
-        app = self.env.instance(self.env.app_name)["InstanceId"]
+        core = self.env.instance(self.env.core_name)["InstanceId"]
         for label, args in [
             ("start control", ("ec2", "start-instances", "--instance-ids", cid)),
             ("stop control", ("ec2", "stop-instances", "--instance-ids", cid)),
             ("terminate control", ("ec2", "terminate-instances", "--instance-ids", cid)),
-            ("terminate PAWBANK-APP01", ("ec2", "terminate-instances", "--instance-ids", app)),
+            ("terminate PAWBANK-CORE01", ("ec2", "terminate-instances", "--instance-ids", core)),
             ("re-tag control into boundary", ("ec2", "create-tags", "--resources", cid,
                                               "--tags", "Key=Project,Value=PawserenityBank")),
         ]:
@@ -554,7 +554,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--region", default="us-east-1")
     p.add_argument("--directory", default="corp.pawserenitybank.com")
-    p.add_argument("--app-instance", default="PAWBANK-APP01")
+    p.add_argument("--core-instance", default="PAWBANK-CORE01")
     p.add_argument("--control-instance", default="NOT-PAWSERENITY-TEST01")
     p.add_argument("--permission-set", default="PawserenityBank-Operator")
     p.add_argument("--entra-app-prefix", default="AWS IAM Identity Center",
@@ -578,7 +578,7 @@ def main() -> int:
     sub.add_parser("bootstrap", help="guided terraform + manual + SCIM rebuild")
 
     args = p.parse_args()
-    env = Env(args.region, args.directory, args.app_instance, args.control_instance,
+    env = Env(args.region, args.directory, args.core_instance, args.control_instance,
               args.permission_set, args.entra_app_prefix, args.user_upn, args.operator_profile)
 
     if args.cmd == "verify":

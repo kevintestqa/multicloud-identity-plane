@@ -30,13 +30,13 @@ See [DECISIONS.md](DECISIONS.md) for every principal and the 21 design decisions
 3. **SCIM 2.0** pushes users, groups and memberships one way into Identity Center.
 4. **SAML 2.0** handles sign-in. Identity Center maps the Operators group to the **PawserenityBank-Operator** permission set (inline policy, 1-hour sessions).
 5. The user receives temporary credentials for an auto-provisioned IAM role.
-6. The policy allows EC2 power actions **only** where the resource's tags match: `PAWBANK-APP01` is allowed, `NOT-PAWSERENITY-TEST01` is denied.
+6. The policy allows EC2 power actions **only** where the resource's tags match: `PAWBANK-CORE01` is allowed, `NOT-PAWSERENITY-TEST01` is denied.
 
 **Infrastructure (us-east-1)**
 
 - Dedicated VPC `10.30.0.0/16` with two private subnets across AZs and a local-only route table.
 - **AWS Managed Microsoft AD** (`corp.pawserenitybank.com`) for the bank's legacy server domain, kept separate from workforce identity in Entra.
-- **PAWBANK-APP01**: Windows Server, domain-joined, managed only through SSM Session Manager / Fleet Manager.
+- **PAWBANK-CORE01**: Windows Server, domain-joined, managed only through SSM Session Manager / Fleet Manager.
 - **Interface VPC endpoints** for `ssm`, `ssmmessages`, `ec2messages` and `ds`: a private management path that is cheaper than a NAT gateway and has a smaller attack surface.
 - A **negative control** instance in the default VPC, tagged for another project and kept stopped.
 
@@ -68,7 +68,7 @@ The verifier checks each step by number (`verify --steps 1-12`).
 | Step | Item | How |
 |---|---|---|
 | 1 | VPC, 2 private subnets, local-only route table, Managed AD (Standard) | Terraform |
-| 2 | Endpoints (ssm, ssmmessages, ec2messages, ds), SGs, EC2 role, PAWBANK-APP01, SSM domain join | Terraform |
+| 2 | Endpoints (ssm, ssmmessages, ec2messages, ds), SGs, EC2 role, PAWBANK-CORE01, SSM domain join | Terraform |
 | 3 | Enable IAM Identity Center (organization instance) | **Manual**: there is no API to create it; Terraform reads it |
 | 4 | Entra gallery app "AWS IAM Identity Center" | **Manual** (its object ID goes in `terraform.tfvars`) |
 | 5 | SAML metadata exchange, identity source = external IdP | **Manual** |

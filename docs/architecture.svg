@@ -121,7 +121,7 @@
   <text x="658" y="650" class="xs">legacy bank domain</text>
 
   <rect x="866" y="536" width="210" height="150" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
-  <text x="882" y="562" class="h">PAWBANK-APP01</text>
+  <text x="882" y="562" class="h">PAWBANK-CORE01</text>
   <text x="882" y="584" class="s">Windows Server</text>
   <text x="882" y="604" class="s">domain-joined</text>
   <text x="882" y="624" class="xs">Project=PawserenityBank</text>
