@@ -1,4 +1,4 @@
-# Cross-Cloud Identity: Entra ID across AWS, Azure and GCP
+# Multicloud Identity Plane: Entra ID across AWS, Azure and GCP
 
 **Pawserenity Bank** (a fictional bank) runs workloads in three clouds but wants **one identity plane**. Microsoft Entra ID is the single source of truth: people and groups are managed there, and access to AWS accounts and multi-cloud servers follows from group membership. Granting or revoking access is one change in Entra.
 
