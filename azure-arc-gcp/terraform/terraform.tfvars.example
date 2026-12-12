@@ -1,0 +1,12 @@
+gcp_project           = "<gcp-project-id>"
+rdp_source_cidr       = "<your-public-ip>/32"
+azure_subscription_id = "<azure-subscription-id>"
+entra_tenant_id       = "<entra-tenant-id>"
+
+arc_login_member_upns = ["test.operator@<your-domain>"]
+
+# Stage 2: flip to true once `az connectedmachine list -g rg-pawserenity-arc` shows Connected.
+enable_arc_config = false
+
+# Revocation: set false to remove the group's VM login role.
+grant_group_login = true

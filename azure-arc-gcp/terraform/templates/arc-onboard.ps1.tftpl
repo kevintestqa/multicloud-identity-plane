@@ -1,0 +1,34 @@
+# Azure Arc onboarding. Rendered by Terraform into GCP metadata
+# (windows-startup-script-ps1); runs as SYSTEM on every boot.
+$ErrorActionPreference = 'Stop'
+Start-Transcript -Path 'C:\ProgramData\pawserenity-arc-onboard.log' -Append
+
+$agent = "$env:ProgramFiles\AzureConnectedMachineAgent\azcmagent.exe"
+
+if (Test-Path $agent) {
+    $status = (& $agent show --json | ConvertFrom-Json).status
+    if ($status -eq 'Connected') {
+        Write-Output 'Arc agent already connected; nothing to do.'
+        Stop-Transcript
+        exit 0
+    }
+} else {
+    $msi = "$env:TEMP\AzureConnectedMachineAgent.msi"
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://aka.ms/AzureConnectedMachineAgent' -OutFile $msi
+    $install = Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i', $msi, '/qn', '/l*v', "$env:TEMP\azcmagent-install.log"
+    if ($install.ExitCode -ne 0) { throw "Agent install failed: $($install.ExitCode)" }
+}
+
+& $agent connect `
+    --service-principal-id '${sp_app_id}' `
+    --service-principal-secret '${sp_secret}' `
+    --tenant-id '${tenant_id}' `
+    --subscription-id '${subscription_id}' `
+    --resource-group '${resource_group}' `
+    --location '${location}' `
+    --resource-name '${resource_name}' `
+    --cloud 'AzureCloud' `
+    --tags 'Project=Pawserenity,Source=GCP'
+if ($LASTEXITCODE -ne 0) { throw "azcmagent connect failed: $LASTEXITCODE" }
+
+Stop-Transcript

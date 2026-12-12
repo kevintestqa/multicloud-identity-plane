@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+# The directory Admin password goes in an environment variable, never in this file:
+#   export TF_VAR_directory_admin_password='...'
+
+entra_tenant_id                     = "00000000-0000-0000-0000-000000000000"
+aws_app_service_principal_object_id = "00000000-0000-0000-0000-000000000000"
+
+# Entra user object IDs that should have Operator access. [] = revoked.
+operator_member_object_ids = []
+
+# Stage 2 — set true (or let scripts/pawserenity.py bootstrap do it) after SCIM has
+# provisioned AWS_Pawserenity_Operators into IAM Identity Center.
+enable_account_assignment = false
