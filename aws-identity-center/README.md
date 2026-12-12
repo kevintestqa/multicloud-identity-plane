@@ -14,10 +14,10 @@ See [DECISIONS.md](DECISIONS.md) for every principal and the 21 design decisions
 |---|---|
 | **Federated sign-in** — no AWS passwords or access keys for people | The test user signs in to the AWS access portal and CLI through Entra; CloudTrail records `EXTERNAL_IDP` authentication |
 | **Automated lifecycle (SCIM)** | Users, groups and memberships created in Entra appear in AWS automatically; a pre-existing AWS user was *matched*, not duplicated |
-| **Group-based access only** | Direct user assignments removed; access comes solely from membership in `AWS_Pawserenity_Operators` |
+| **Group-based access only** | Direct user assignments removed; access comes solely from membership in `pawserenity_operators_group` |
 | **Least privilege with ABAC** | Operators can Start/Stop/Reboot only instances tagged `Project=PawserenityBank` + `Environment=Production`; no Terminate, no tag editing |
 | **Deny is tested, not assumed** | The same session against a control instance (`Project=OtherProject`) returns `UnauthorizedOperation` for every action |
-| **Per-person accountability** | Every action through the shared role is attributed in CloudTrail to the individual (`…/PawserenityBank-Operator/test.operator`) |
+| **Per-person accountability** | Every action through the shared role is attributed in CloudTrail to the individual (`…/pawserenity_operator_permset/test.operator`) |
 | **Single-change revocation** | Removing the user from one Entra group blocks sign-in (`AADSTS50105`) and disables the AWS user via SCIM; nothing in AWS is touched |
 | **Private-by-default infrastructure** | No internet gateway, NAT, bastion or inbound rules; servers are managed through Systems Manager over VPC endpoints |
 
@@ -28,7 +28,7 @@ See [DECISIONS.md](DECISIONS.md) for every principal and the 21 design decisions
 1. **Entra ID** holds the user and three security groups: Operators, ReadOnly, Admins.
 2. The **AWS IAM Identity Center** enterprise app in Entra requires assignment and only accepts groups.
 3. **SCIM 2.0** pushes users, groups and memberships one way into Identity Center.
-4. **SAML 2.0** handles sign-in. Identity Center maps the Operators group to the **PawserenityBank-Operator** permission set (inline policy, 1-hour sessions).
+4. **SAML 2.0** handles sign-in. Identity Center maps the Operators group to the **pawserenity_operator_permset** permission set (inline policy, 1-hour sessions).
 5. The user receives temporary credentials for an auto-provisioned IAM role.
 6. The policy allows EC2 power actions **only** where the resource's tags match: `PAWBANK-CORE01` is allowed, `NOT-PAWSERENITY-TEST01` is denied.
 
@@ -80,7 +80,7 @@ The verifier checks each step by number (`verify --steps 1-12`).
 | 10–11 | Allow / deny proof | `pawserenity.py verify --operator-profile …` (dry-run only) |
 | 12 | Revoke at the source of truth | `pawserenity.py access revoke`, then `verify --expect-revoked` |
 
-**Why two Terraform stages?** The account assignment needs the AWS group ID of `AWS_Pawserenity_Operators`, which only exists after SCIM has provisioned the group from Entra. Stage 1 runs with `enable_account_assignment=false`; stage 2 sets it to `true`.
+**Why two Terraform stages?** The account assignment needs the AWS group ID of `pawserenity_operators_group`, which only exists after SCIM has provisioned the group from Entra. Stage 1 runs with `enable_account_assignment=false`; stage 2 sets it to `true`.
 
 ```text
 terraform/              AWS + Entra resources (aws ~> 6.0, azuread ~> 3.0)

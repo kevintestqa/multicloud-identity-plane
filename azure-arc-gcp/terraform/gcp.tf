@@ -3,8 +3,8 @@
 
 data "google_compute_default_service_account" "default" {}
 
-resource "google_compute_firewall" "rdp" {
-  name        = "pawserenity-allow-rdp"
+resource "google_compute_firewall" "pawserenity_firewall_rdp" {
+  name        = "pawserenity-firewall-rdp"
   description = "RDP from a single /32 to rdp-allowed tagged VMs"
   network     = "default"
   direction   = "INGRESS"
@@ -19,7 +19,7 @@ resource "google_compute_firewall" "rdp" {
   target_tags   = ["rdp-allowed"]
 }
 
-resource "google_compute_instance" "vm" {
+resource "google_compute_instance" "pawserenity_vm" {
   name         = var.vm_name
   machine_type = var.machine_type
   zone         = var.gcp_zone
@@ -62,15 +62,15 @@ resource "google_compute_instance" "vm" {
   # Idempotent: exits early on later boots once the agent reports Connected.
   metadata = {
     windows-startup-script-ps1 = templatefile("${path.module}/templates/arc-onboard.ps1.tftpl", {
-      sp_app_id       = azuread_application.onboarding.client_id
-      sp_secret       = replace(azuread_application_password.onboarding.value, "'", "''")
+      sp_app_id       = azuread_application.pawserenity_onboarding_app.client_id
+      sp_secret       = replace(azuread_application_password.pawserenity_onboarding_secret.value, "'", "''")
       tenant_id       = var.entra_tenant_id
       subscription_id = var.azure_subscription_id
-      resource_group  = azurerm_resource_group.arc.name
+      resource_group  = azurerm_resource_group.pawserenity_rg.name
       location        = var.azure_location
       resource_name   = var.vm_name
     })
   }
 
-  depends_on = [azurerm_role_assignment.onboarding]
+  depends_on = [azurerm_role_assignment.pawserenity_onboarding_role]
 }

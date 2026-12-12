@@ -75,7 +75,7 @@ variable "control_instance_name" {
 #
 variable "permission_set_name" {
   type    = string
-  default = "PawserenityBank-Operator"
+  default = "pawserenity_operator_permset"
 }
 
 variable "permission_set_session_duration" {
@@ -85,7 +85,7 @@ variable "permission_set_session_duration" {
 
 variable "enable_account_assignment" {
   description = <<-EOT
-    Stage 2 switch. The AWS_Pawserenity_Operators group only exists in the IAM Identity Center
+    Stage 2 switch. The pawserenity_operators_group group only exists in the IAM Identity Center
     identity store after SCIM has provisioned it from Entra, so the account assignment
     must be created in a second apply (see scripts/pawserenity.py bootstrap).
   EOT
@@ -114,15 +114,15 @@ variable "entra_groups" {
   description = <<-EOT
     Access groups:
       ReadOnly  - inspect Pawserenity resources, no operational rights (no permission set yet)
-      Operators - approved operational actions (PawserenityBank-Operator permission set)
+      Operators - approved operational actions (pawserenity_operator_permset permission set)
       Admins    - future scoped Pawserenity admin, NOT AdministratorAccess (no permission set yet)
   EOT
   type        = set(string)
-  default     = ["AWS_Pawserenity_ReadOnly", "AWS_Pawserenity_Operators", "AWS_Pawserenity_Admins"]
+  default     = ["pawserenity_readonly_group", "pawserenity_operators_group", "pawserenity_admins_group"]
 }
 
 variable "operator_member_object_ids" {
-  description = "Entra user object IDs that are DIRECT members of AWS_Pawserenity_Operators (nested groups are not provisioned). Empty list = revoked."
+  description = "Entra user object IDs that are DIRECT members of pawserenity_operators_group (nested groups are not provisioned). Empty list = revoked."
   type        = list(string)
   default     = []
 }

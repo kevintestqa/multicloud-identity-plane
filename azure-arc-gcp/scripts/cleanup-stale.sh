@@ -3,8 +3,8 @@
 # Run before re-onboarding, signed in to az as the subscription Owner.
 set -euo pipefail
 
-RG="${RG:-rg-pawserenity-arc}"
-NAME="${NAME:-pawserenity-gcp-01}"
+RG="${RG:-pawserenity_rg}"
+NAME="${NAME:-pawserenity-vm}"
 
 echo "Arc machine:"
 az connectedmachine show -g "$RG" -n "$NAME" --query "{name:name,status:status}" -o table 2>/dev/null || echo "  (none)"

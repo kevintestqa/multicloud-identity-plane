@@ -10,37 +10,37 @@ data "aws_iam_policy_document" "ec2_assume" {
   }
 }
 
-resource "aws_iam_role" "core" {
-  name               = "PawserenityCoreBankingEC2Role"
+resource "aws_iam_role" "pawserenity_core_role" {
+  name               = "pawserenity_core_role"
   description        = "PAWBANK-CORE01 AWS identity: SSM management and Directory Service seamless join"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
 }
 
-resource "aws_iam_role_policy_attachment" "core" {
+resource "aws_iam_role_policy_attachment" "pawserenity_core_role_policy" {
   for_each = toset([
     "AmazonSSMManagedInstanceCore",
     "AmazonSSMDirectoryServiceAccess",
   ])
 
-  role       = aws_iam_role.core.name
+  role       = aws_iam_role.pawserenity_core_role.name
   policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/${each.key}"
 }
 
-resource "aws_iam_instance_profile" "core" {
-  name = aws_iam_role.core.name
-  role = aws_iam_role.core.name
+resource "aws_iam_instance_profile" "pawserenity_core_instance_profile" {
+  name = aws_iam_role.pawserenity_core_role.name
+  role = aws_iam_role.pawserenity_core_role.name
 }
 
 data "aws_ssm_parameter" "windows_2025" {
   name = "/aws/service/ami-windows-latest/Windows_Server-2025-English-Full-Base"
 }
 
-resource "aws_instance" "core" {
+resource "aws_instance" "pawserenity_core_instance" {
   ami                    = data.aws_ssm_parameter.windows_2025.value
   instance_type          = var.core_instance_type
-  subnet_id              = aws_subnet.private["a"].id
-  vpc_security_group_ids = [aws_security_group.core.id]
-  iam_instance_profile   = aws_iam_instance_profile.core.name
+  subnet_id              = aws_subnet.pawserenity_private_subnet["a"].id
+  vpc_security_group_ids = [aws_security_group.pawserenity_core_sg.id]
+  iam_instance_profile   = aws_iam_instance_profile.pawserenity_core_instance_profile.name
 
   metadata_options {
     http_tokens = "required"
@@ -55,7 +55,7 @@ resource "aws_instance" "core" {
   tags = { Name = var.core_instance_name }
 
   # Endpoints must exist before the SSM agent starts, or it won't register.
-  depends_on = [aws_vpc_endpoint.interface]
+  depends_on = [aws_vpc_endpoint.pawserenity_vpc_endpoint]
 
   lifecycle {
     # A newer AMI must not replace a domain-joined server.
@@ -64,17 +64,17 @@ resource "aws_instance" "core" {
 }
 
 # Seamless domain join through SSM (DNS IPs are looked up via the ds endpoint).
-resource "aws_ssm_association" "domain_join" {
+resource "aws_ssm_association" "pawserenity_domain_join" {
   name = "AWS-JoinDirectoryServiceDomain"
 
   targets {
     key    = "InstanceIds"
-    values = [aws_instance.core.id]
+    values = [aws_instance.pawserenity_core_instance.id]
   }
 
   parameters = {
-    directoryId   = aws_directory_service_directory.pawserenity.id
-    directoryName = aws_directory_service_directory.pawserenity.name
+    directoryId   = aws_directory_service_directory.pawserenity_directory.id
+    directoryName = aws_directory_service_directory.pawserenity_directory.name
   }
 }
 
@@ -108,7 +108,7 @@ locals {
   }
 }
 
-resource "aws_instance" "control" {
+resource "aws_instance" "pawserenity_control_instance" {
   ami                         = data.aws_ssm_parameter.al2023.value
   instance_type               = "t3.micro"
   subnet_id                   = sort(data.aws_subnets.default_a.ids)[0]
@@ -131,7 +131,7 @@ resource "aws_instance" "control" {
 }
 
 # A stopped instance is enough for the deny test.
-resource "aws_ec2_instance_state" "control" {
-  instance_id = aws_instance.control.id
+resource "aws_ec2_instance_state" "pawserenity_control_instance_state" {
+  instance_id = aws_instance.pawserenity_control_instance.id
   state       = "stopped"
 }

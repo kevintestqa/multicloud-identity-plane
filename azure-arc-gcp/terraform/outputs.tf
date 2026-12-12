@@ -1,11 +1,11 @@
 output "vm_public_ip" {
   description = "Ephemeral; changes on every stop/start."
-  value       = google_compute_instance.vm.network_interface[0].access_config[0].nat_ip
+  value       = google_compute_instance.pawserenity_vm.network_interface[0].access_config[0].nat_ip
 }
 
 output "hosts_entry" {
-  description = "Add to /etc/hosts for pawserenity-gcp-01-entra.rdp."
-  value       = "${google_compute_instance.vm.network_interface[0].access_config[0].nat_ip}  ${var.vm_name}"
+  description = "Add to /etc/hosts for pawserenity-vm-entra.rdp."
+  value       = "${google_compute_instance.pawserenity_vm.network_interface[0].access_config[0].nat_ip}  ${var.vm_name}"
 }
 
 output "reset_password_command" {
@@ -18,5 +18,5 @@ output "onboarding_log" {
 }
 
 output "arc_machine_id" {
-  value = var.enable_arc_config ? data.azurerm_arc_machine.vm[0].id : "stage 2 not enabled"
+  value = var.enable_arc_config ? data.azurerm_arc_machine.pawserenity_arc_machine[0].id : "stage 2 not enabled"
 }

@@ -50,16 +50,16 @@ data "aws_iam_policy_document" "operator" {
   }
 }
 
-resource "aws_ssoadmin_permission_set" "operator" {
+resource "aws_ssoadmin_permission_set" "pawserenity_operator_permset" {
   instance_arn     = local.sso_instance_arn
   name             = var.permission_set_name
   description      = "Operational access to tagged Pawserenity Bank resources"
   session_duration = var.permission_set_session_duration
 }
 
-resource "aws_ssoadmin_permission_set_inline_policy" "operator" {
+resource "aws_ssoadmin_permission_set_inline_policy" "pawserenity_operator_policy" {
   instance_arn       = local.sso_instance_arn
-  permission_set_arn = aws_ssoadmin_permission_set.operator.arn
+  permission_set_arn = aws_ssoadmin_permission_set.pawserenity_operator_permset.arn
   inline_policy      = data.aws_iam_policy_document.operator.json
 }
 
@@ -72,22 +72,22 @@ data "aws_identitystore_group" "operators" {
   alternate_identifier {
     unique_attribute {
       attribute_path  = "DisplayName"
-      attribute_value = "AWS_Pawserenity_Operators"
+      attribute_value = "pawserenity_operators_group"
     }
   }
 }
 
 # Single-account org: this targets the management account (D14 — known deviation).
-resource "aws_ssoadmin_account_assignment" "operators" {
+resource "aws_ssoadmin_account_assignment" "pawserenity_operators_assignment" {
   count = var.enable_account_assignment ? 1 : 0
 
   instance_arn       = local.sso_instance_arn
-  permission_set_arn = aws_ssoadmin_permission_set.operator.arn
+  permission_set_arn = aws_ssoadmin_permission_set.pawserenity_operator_permset.arn
   principal_type     = "GROUP"
   principal_id       = data.aws_identitystore_group.operators[0].group_id
   target_type        = "AWS_ACCOUNT"
   target_id          = data.aws_caller_identity.current.account_id
 
   # Make sure the policy is on the permission set before it is provisioned to the account.
-  depends_on = [aws_ssoadmin_permission_set_inline_policy.operator]
+  depends_on = [aws_ssoadmin_permission_set_inline_policy.pawserenity_operator_policy]
 }

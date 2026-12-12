@@ -18,7 +18,7 @@ variable "gcp_zone" {
 variable "vm_name" {
   description = "Used for the GCP VM, the Windows hostname and the Arc resource name."
   type        = string
-  default     = "pawserenity-gcp-01"
+  default     = "pawserenity-vm"
 }
 
 variable "machine_type" {
@@ -49,7 +49,7 @@ variable "entra_tenant_id" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-pawserenity-arc"
+  default = "pawserenity_rg"
 }
 
 variable "azure_location" {
@@ -65,7 +65,7 @@ variable "onboarding_secret_hours" {
 
 variable "arc_login_group_name" {
   type    = string
-  default = "Pawserenity_Arc_Users"
+  default = "pawserenity_arc_users_group"
 }
 
 variable "arc_login_member_upns" {

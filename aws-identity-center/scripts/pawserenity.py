@@ -32,8 +32,8 @@ HERE = Path(__file__).resolve().parent
 TF_DIR = HERE.parent / "terraform"
 GRAPH = "https://graph.microsoft.com/v1.0"
 
-GROUPS = ["AWS_Pawserenity_ReadOnly", "AWS_Pawserenity_Operators", "AWS_Pawserenity_Admins"]
-OPERATORS = "AWS_Pawserenity_Operators"
+GROUPS = ["pawserenity_readonly_group", "pawserenity_operators_group", "pawserenity_admins_group"]
+OPERATORS = "pawserenity_operators_group"
 FORBIDDEN_ACTIONS = {"ec2:TerminateInstances", "ec2:CreateTags", "ec2:DeleteTags", "*", "ec2:*"}
 
 
@@ -235,7 +235,7 @@ class Verifier:
         self.add(2, "no public IP", "PublicIpAddress" not in i)
         self.add(2, "IMDSv2 required", i["MetadataOptions"]["HttpTokens"] == "required")
         prof = i.get("IamInstanceProfile", {}).get("Arn", "")
-        self.add(2, "instance profile attached", "PawserenityCoreBankingEC2Role" in prof, prof.split("/")[-1])
+        self.add(2, "instance profile attached", "pawserenity_core_role" in prof, prof.split("/")[-1])
         info = aws("ssm", "describe-instance-information", "--filters",
                    f"Key=InstanceIds,Values={i['InstanceId']}", region=self.env.region)["InstanceInformationList"]
         ping = info[0]["PingStatus"] if info else "not registered"
@@ -320,7 +320,7 @@ class Verifier:
         self.add(7, "no direct user assignment", not direct)
         want_op = not self.expect_revoked
         self.add(7, f"Entra: in Operators = {want_op}", self.env.entra_is_member(OPERATORS, upn) == want_op)
-        for g in ("AWS_Pawserenity_ReadOnly", "AWS_Pawserenity_Admins"):
+        for g in ("pawserenity_readonly_group", "pawserenity_admins_group"):
             self.add(7, f"Entra: not in {g}", not self.env.entra_is_member(g, upn))
         if self.expect_revoked:
             return  # AWS-side membership is Step 12's job in revoked mode
@@ -330,7 +330,7 @@ class Verifier:
                 region=self.env.region)["Results"]
         member = dict(zip(GROUPS, [x["MembershipExists"] for x in r]))
         self.add(7, "AWS: Operators only",
-                 member == {"AWS_Pawserenity_ReadOnly": False, OPERATORS: True, "AWS_Pawserenity_Admins": False},
+                 member == {"pawserenity_readonly_group": False, OPERATORS: True, "pawserenity_admins_group": False},
                  json.dumps(member))
 
     # -- Step 08: tags
@@ -556,11 +556,11 @@ def main() -> int:
     p.add_argument("--directory", default="corp.pawserenitybank.com")
     p.add_argument("--core-instance", default="PAWBANK-CORE01")
     p.add_argument("--control-instance", default="NOT-PAWSERENITY-TEST01")
-    p.add_argument("--permission-set", default="PawserenityBank-Operator")
+    p.add_argument("--permission-set", default="pawserenity_operator_permset")
     p.add_argument("--entra-app-prefix", default="AWS IAM Identity Center",
                    help="matched with startswith(); the gallery app name has a suffix")
     p.add_argument("--user-upn", help="test operator, e.g. test.operator@<your-domain>")
-    p.add_argument("--operator-profile", help="AWS CLI SSO profile for PawserenityBank-Operator")
+    p.add_argument("--operator-profile", help="AWS CLI SSO profile for pawserenity_operator_permset")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     v = sub.add_parser("verify", help="read-only step checks")
