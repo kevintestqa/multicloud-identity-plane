@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="900" fill="#f8fafc"/>
+<text x="60" y="78" font-size="42" font-weight="700" fill="#0f172a" text-anchor="start">Multicloud Identity Plane</text>
+<text x="60" y="118" font-size="21" font-weight="400" fill="#475569" text-anchor="start">One company login controls who can access AWS, Azure and Google Cloud.</text>
+<rect x="60" y="245" width="230" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="175" y="295" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Staff</text>
+<text x="175" y="325" font-size="16" font-weight="400" fill="#64748b" text-anchor="middle">join · move · leave</text>
+<path d="M290 305 H 358" stroke="#475569" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<rect x="362" y="200" width="330" height="210" rx="16" fill="#0078d4" stroke="#0078d4" stroke-width="1.5"/>
+<text x="527" y="270" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">Microsoft Entra ID</text>
+<text x="527" y="305" font-size="17" font-weight="400" fill="#dbeafe" text-anchor="middle">one identity for everyone</text>
+<text x="527" y="345" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">grant or remove access</text>
+<text x="527" y="370" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">in one place</text>
+<rect x="800" y="160" width="740" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="800" y="160" width="12" height="88" rx="6" fill="#ff9900"/>
+<text x="836" y="212" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">AWS</text>
+<text x="1030" y="198" font-size="17" font-weight="400" fill="#334155" text-anchor="start">Single sign-on, automatic user sync,</text>
+<text x="1030" y="222" font-size="17" font-weight="400" fill="#334155" text-anchor="start">least-privilege access by resource tags</text>
+<path d="M692 305 C 745 305, 745 204, 798 204" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<rect x="800" y="265" width="740" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="800" y="265" width="12" height="88" rx="6" fill="#0078d4"/>
+<text x="836" y="317" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">Azure</text>
+<text x="1030" y="303" font-size="17" font-weight="400" fill="#334155" text-anchor="start">Manages and secures a server that</text>
+<text x="1030" y="327" font-size="17" font-weight="400" fill="#334155" text-anchor="start">runs in another cloud (Azure Arc)</text>
+<path d="M692 305 C 745 305, 745 309, 798 309" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<rect x="800" y="370" width="740" height="88" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="800" y="370" width="12" height="88" rx="6" fill="#34a853"/>
+<text x="836" y="422" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">Google Cloud</text>
+<text x="1030" y="408" font-size="17" font-weight="400" fill="#334155" text-anchor="start">Windows server where staff sign in</text>
+<text x="1030" y="432" font-size="17" font-weight="400" fill="#334155" text-anchor="start">with their company account</text>
+<path d="M692 305 C 745 305, 745 414, 798 414" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="60" y="500" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start">Skills demonstrated</text>
+<text x="60" y="565" font-size="17" font-weight="700" fill="#475569" text-anchor="start">Cloud</text>
+<rect x="200" y="535" width="252" height="44" rx="22" fill="#dbeafe"/>
+<text x="326.0" y="564" font-size="17" font-weight="600" fill="#1e3a8a" text-anchor="middle">AWS IAM Identity Center</text>
+<rect x="466" y="535" width="205" height="44" rx="22" fill="#dbeafe"/>
+<text x="568.5" y="564" font-size="17" font-weight="600" fill="#1e3a8a" text-anchor="middle">Microsoft Entra ID</text>
+<rect x="685" y="535" width="119" height="44" rx="22" fill="#dbeafe"/>
+<text x="744.5" y="564" font-size="17" font-weight="600" fill="#1e3a8a" text-anchor="middle">Azure Arc</text>
+<rect x="818" y="535" width="148" height="44" rx="22" fill="#dbeafe"/>
+<text x="892.0" y="564" font-size="17" font-weight="600" fill="#1e3a8a" text-anchor="middle">Google Cloud</text>
+<rect x="980" y="535" width="157" height="44" rx="22" fill="#dbeafe"/>
+<text x="1058.5" y="564" font-size="17" font-weight="600" fill="#1e3a8a" text-anchor="middle">AWS EC2 &amp; VPC</text>
+<text x="60" y="627" font-size="17" font-weight="700" fill="#475569" text-anchor="start">Security</text>
+<rect x="200" y="597" width="252" height="44" rx="22" fill="#dcfce7"/>
+<text x="326.0" y="626" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">SAML 2.0 single sign-on</text>
+<rect x="466" y="597" width="195" height="44" rx="22" fill="#dcfce7"/>
+<text x="563.5" y="626" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">SCIM provisioning</text>
+<rect x="675" y="597" width="243" height="44" rx="22" fill="#dcfce7"/>
+<text x="796.5" y="626" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">Least privilege (ABAC)</text>
+<rect x="932" y="597" width="129" height="44" rx="22" fill="#dcfce7"/>
+<text x="996.5" y="626" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">Zero trust</text>
+<rect x="1075" y="597" width="157" height="44" rx="22" fill="#dcfce7"/>
+<text x="1153.5" y="626" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">Audit logging</text>
+<text x="60" y="689" font-size="17" font-weight="700" fill="#475569" text-anchor="start">Automation</text>
+<rect x="200" y="659" width="119" height="44" rx="22" fill="#e2e8f0"/>
+<text x="259.5" y="688" font-size="17" font-weight="600" fill="#0f172a" text-anchor="middle">Terraform</text>
+<rect x="333" y="659" width="91" height="44" rx="22" fill="#e2e8f0"/>
+<text x="378.5" y="688" font-size="17" font-weight="600" fill="#0f172a" text-anchor="middle">Python</text>
+<rect x="438" y="659" width="243" height="44" rx="22" fill="#e2e8f0"/>
+<text x="559.5" y="688" font-size="17" font-weight="600" fill="#0f172a" text-anchor="middle">Infrastructure as Code</text>
+<rect x="695" y="659" width="262" height="44" rx="22" fill="#e2e8f0"/>
+<text x="826.0" y="688" font-size="17" font-weight="600" fill="#0f172a" text-anchor="middle">Automated security tests</text>
+<rect x="60" y="745" width="1480" height="90" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+<text x="90" y="783" font-size="16" font-weight="600" fill="#94a3b8" text-anchor="start">Relevant roles</text>
+<text x="90" y="815" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">Cloud Security Engineer · IAM Engineer · DevOps / Platform Engineer · Cloud Engineer</text>
+<text x="60" y="872" font-size="14" font-weight="400" fill="#94a3b8" text-anchor="start">Pawserenity Bank is a fictional bank used for this project.</text>
+</svg>

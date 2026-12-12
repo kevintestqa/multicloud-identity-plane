@@ -6,6 +6,18 @@ Both environments were built by hand, tested against allow *and* deny cases, the
 
 ![Architecture](docs/architecture.svg)
 
+## Diagrams
+
+The diagram above is the technical view. Two more versions tell the same story for different readers:
+
+| Audience | File | Focus |
+|---|---|---|
+| Hiring manager / engineers | [`docs/architecture.svg`](docs/architecture.svg) | Architecture, authorization logic, allow/deny proof |
+| Recruiters | [`docs/overview-recruiter.svg`](docs/overview-recruiter.svg) | What was built, in plain language, plus the skills used |
+| Executives | [`docs/overview-executive.svg`](docs/overview-executive.svg) | Before/after, outcomes and risk reduction |
+
+PNG versions (2400px wide) sit next to each SVG for LinkedIn and slides.
+
 ## Projects
 
 | | What it shows | Stack |
@@ -36,7 +48,7 @@ azure-arc-gcp/
   README.md
   terraform/           GCP VM + firewall, Arc onboarding, Entra join, group RBAC
   scripts/             cleanup of stale Arc machines and Entra devices
-docs/                  architecture diagram (SVG + PNG)
+docs/                  diagrams for three audiences (SVG + PNG)
 ```
 
 ## Security notes
