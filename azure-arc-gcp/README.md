@@ -2,7 +2,7 @@
 
 Pawserenity Bank runs a Windows Server in **Google Cloud** but manages it from **Azure** and lets staff sign in to it with their **Microsoft Entra ID** accounts. No local accounts are shared, and access is granted and revoked through an Entra group.
 
-![Architecture](../docs/architecture-arc.svg)
+![Architecture](../docs/architecture-arc.png)
 
 ## What this demonstrates
 

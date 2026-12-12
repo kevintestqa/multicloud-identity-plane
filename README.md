@@ -4,7 +4,7 @@
 
 Both environments were built by hand, tested against allow *and* deny cases, then captured as **Terraform + Python** so they can be rebuilt or verified from code.
 
-![Architecture](docs/architecture.svg)
+![Architecture](docs/architecture.png)
 
 ## Diagrams
 
@@ -12,12 +12,12 @@ The diagram above is the technical view. Two more versions tell the same story f
 
 | Audience | File | Focus |
 |---|---|---|
-| Hiring manager / engineers | [`docs/architecture.svg`](docs/architecture.svg) | Architecture, authorization logic, allow/deny proof |
-| Hiring manager / engineers | [`docs/architecture-arc.svg`](docs/architecture-arc.svg) | GCP → Azure Arc → Entra: onboarding, Entra join, group RBAC |
-| Recruiters | [`docs/overview-recruiter.svg`](docs/overview-recruiter.svg) | What was built, in plain language, plus the skills used |
-| Executives | [`docs/overview-executive.svg`](docs/overview-executive.svg) | Before/after, outcomes and risk reduction |
+| Hiring manager / engineers | [`docs/architecture.png`](docs/architecture.png) | Architecture, authorization logic, allow/deny proof |
+| Hiring manager / engineers | [`docs/architecture-arc.png`](docs/architecture-arc.png) | GCP → Azure Arc → Entra: onboarding, Entra join, group RBAC |
+| Recruiters | [`docs/overview-recruiter.png`](docs/overview-recruiter.png) | What was built, in plain language, plus the skills used |
+| Executives | [`docs/overview-executive.png`](docs/overview-executive.png) | Before/after, outcomes and risk reduction |
 
-PNG versions (2400px wide) sit next to each SVG for LinkedIn and slides. Service icons are the official AWS, Microsoft Azure, Microsoft Entra and Google Cloud architecture icons, used as their providers intend for architecture diagrams; they are trademarks of their owners.
+All diagrams are 2400px PNGs, sized for LinkedIn and slides. Service icons are the official AWS, Microsoft Azure, Microsoft Entra and Google Cloud architecture icons, used as their providers intend for architecture diagrams; they are trademarks of their owners.
 
 ## Projects
 
@@ -49,7 +49,7 @@ azure-arc-gcp/
   README.md
   terraform/           GCP VM + firewall, Arc onboarding, Entra join, group RBAC
   scripts/             cleanup of stale Arc machines and Entra devices
-docs/                  diagrams for three audiences (SVG + PNG)
+docs/                  diagrams for three audiences (PNG)
 ```
 
 ## Security notes

@@ -2,7 +2,7 @@
 
 Pawserenity Bank manages AWS access entirely from **Microsoft Entra ID**. People and groups live in Entra, sign in to AWS over **SAML**, are synced into AWS with **SCIM**, and are authorized by **resource tags (ABAC)**. Revoking access is one change in Entra.
 
-![Architecture](../docs/architecture.svg)
+![Architecture](../docs/architecture.png)
 
 See [DECISIONS.md](DECISIONS.md) for every principal and the 21 design decisions behind this build.
 
