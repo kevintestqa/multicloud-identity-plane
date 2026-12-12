@@ -13,10 +13,11 @@ The diagram above is the technical view. Two more versions tell the same story f
 | Audience | File | Focus |
 |---|---|---|
 | Hiring manager / engineers | [`docs/architecture.svg`](docs/architecture.svg) | Architecture, authorization logic, allow/deny proof |
+| Hiring manager / engineers | [`docs/architecture-arc.svg`](docs/architecture-arc.svg) | GCP → Azure Arc → Entra: onboarding, Entra join, group RBAC |
 | Recruiters | [`docs/overview-recruiter.svg`](docs/overview-recruiter.svg) | What was built, in plain language, plus the skills used |
 | Executives | [`docs/overview-executive.svg`](docs/overview-executive.svg) | Before/after, outcomes and risk reduction |
 
-PNG versions (2400px wide) sit next to each SVG for LinkedIn and slides.
+PNG versions (2400px wide) sit next to each SVG for LinkedIn and slides. Service icons are the official AWS, Microsoft Azure, Microsoft Entra and Google Cloud architecture icons, used as their providers intend for architecture diagrams; they are trademarks of their owners.
 
 ## Projects
 

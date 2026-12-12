@@ -2,16 +2,7 @@
 
 Pawserenity Bank runs a Windows Server in **Google Cloud** but manages it from **Azure** and lets staff sign in to it with their **Microsoft Entra ID** accounts. No local accounts are shared, and access is granted and revoked through an Entra group.
 
-```text
-GCP (us-central1)                      Azure (eastus)                         Microsoft Entra ID
-┌──────────────────────────┐   Arc     ┌──────────────────────────────┐       ┌─────────────────────────────┐
-│ pawserenity-vm           │ ────────► │ pawserenity_rg               │       │ pawserenity_arc_users_group │
-│ Windows Server 2025      │  agent    │  Arc-enabled server          │ ◄──── │  └─ test.operator           │
-│ RDP from one /32 only    │           │  └─ AADLoginForWindows ext.  │ RBAC  │                             │
-│ startup script onboards  │           │  Virtual Machine User Login  │       │ device: Entra-joined        │
-└──────────────────────────┘           │   → assigned to the group    │       └─────────────────────────────┘
-                                       └──────────────────────────────┘
-```
+![Architecture](../docs/architecture-arc.svg)
 
 ## What this demonstrates
 
